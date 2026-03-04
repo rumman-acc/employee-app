@@ -1,0 +1,146 @@
+/* ====== Layout Containers ====== */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  background-color: #f3f4f6;
+  overflow: auto;
+  z-index: 0;
+}
+
+/* ====== Sidebar Base ====== */
+.sidebar-base {
+  width: 64px; /* 16 * 4 */
+  background-color: #1f2937; /* gray-800 */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 20;
+}
+
+.sidebar-logo {
+  height: 64px;
+  width: 100%;
+  border-bottom: 1px solid #374151;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.sidebar-menu {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-item-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.menu-icon:hover,
+.menu-icon.active {
+  background-color: #374151;
+}
+
+/* ====== Hover Overlay ====== */
+.sidebar-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #1f2937;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 0;
+  transition: width 0.3s ease;
+  z-index: 30;
+}
+
+.sidebar-hover.expanded {
+  width: 224px; /* 56 * 4 */
+}
+
+.hover-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  border-bottom: 1px solid #374151;
+}
+
+.hover-logo span {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: all 0.3s ease;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.hover-logo span.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Hover menu */
+.hover-menu {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hover-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  transition: background-color 0.3s;
+}
+
+.hover-menu-item:hover,
+.hover-menu-item.active {
+  background-color: #374151;
+}
+
+.icon-wrapper {
+  width: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-text {
+  margin-left: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+
+.menu-text.visible {
+  opacity: 1;
+}
