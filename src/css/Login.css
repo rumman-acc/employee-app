@@ -1,0 +1,349 @@
+ @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+ *,
+ *::before,
+ *::after {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+ }
+
+ .lp-root {
+     display: flex;
+     min-height: 100vh;
+     font-family: 'Outfit', system-ui, sans-serif;
+     background: #0C0F17;
+ }
+
+ /* ── LEFT PANEL ── */
+ .lp-left {
+     display: none;
+     flex: 1;
+     background: #0E1120;
+     border-right: 1px solid rgba(255, 255, 255, 0.06);
+     position: relative;
+     overflow: hidden;
+     flex-direction: column;
+     justify-content: space-between;
+     padding: 48px;
+ }
+
+ @media (min-width: 900px) {
+     .lp-left {
+         display: flex;
+     }
+ }
+
+ /* Geometric grid */
+ .lp-grid {
+     position: absolute;
+     inset: 0;
+     background-image:
+         linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+         linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+     background-size: 48px 48px;
+ }
+
+ /* Glow orb */
+ .lp-orb {
+     position: absolute;
+     width: 480px;
+     height: 480px;
+     background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     pointer-events: none;
+ }
+
+ /* Diagonal accent bar */
+ .lp-bar {
+     position: absolute;
+     top: 0;
+     right: 0;
+     width: 3px;
+     height: 100%;
+     background: linear-gradient(180deg, transparent 0%, #3B82F6 40%, transparent 100%);
+     opacity: 0.4;
+ }
+
+ .lp-brand {
+     position: relative;
+     z-index: 1;
+ }
+
+ .lp-brand-mark {
+     font-family: 'JetBrains Mono', monospace;
+     font-size: 13px;
+     font-weight: 500;
+     letter-spacing: 0.16em;
+     color: #3B82F6;
+     display: flex;
+     align-items: center;
+     gap: 10px;
+ }
+
+ .lp-brand-mark::before {
+     content: '';
+     width: 24px;
+     height: 2px;
+     background: #3B82F6;
+     border-radius: 1px;
+ }
+
+ .lp-tagline {
+     margin-top: 48px;
+     position: relative;
+     z-index: 1;
+ }
+
+ .lp-tagline h1 {
+     font-size: clamp(28px, 3vw, 40px);
+     font-weight: 700;
+     color: #F0F4FF;
+     line-height: 1.2;
+     letter-spacing: -0.02em;
+ }
+
+ .lp-tagline h1 span {
+     color: #3B82F6;
+ }
+
+ .lp-tagline p {
+     margin-top: 14px;
+     font-size: 14px;
+     color: #4E566A;
+     line-height: 1.6;
+     max-width: 320px;
+ }
+
+ /* Stats row */
+ .lp-stats {
+     position: relative;
+     z-index: 1;
+     display: flex;
+     gap: 32px;
+ }
+
+ .lp-stat-label {
+     font-size: 11px;
+     color: #4E566A;
+     letter-spacing: 0.06em;
+     text-transform: uppercase;
+     margin-bottom: 4px;
+ }
+
+ .lp-stat-value {
+     font-size: 22px;
+     font-weight: 700;
+     color: #F0F4FF;
+     letter-spacing: -0.02em;
+ }
+
+ /* ── RIGHT PANEL ── */
+ .lp-right {
+     width: 100%;
+     max-width: 480px;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     padding: 48px 40px;
+     background: #0C0F17;
+     position: relative;
+ }
+
+ @media (min-width: 900px) {
+     .lp-right {
+         width: 440px;
+         flex: none;
+     }
+ }
+
+ .lp-form-header {
+     margin-bottom: 36px;
+ }
+
+ .lp-eyebrow {
+     font-family: 'JetBrains Mono', monospace;
+     font-size: 11px;
+     letter-spacing: 0.1em;
+     color: #3B82F6;
+     text-transform: uppercase;
+     margin-bottom: 10px;
+ }
+
+ .lp-form-title {
+     font-size: 26px;
+     font-weight: 700;
+     color: #F0F4FF;
+     letter-spacing: -0.02em;
+ }
+
+ .lp-form-sub {
+     margin-top: 6px;
+     font-size: 13px;
+     color: #4E566A;
+ }
+
+ /* ── FORM ── */
+ .lp-form {
+     display: flex;
+     flex-direction: column;
+     gap: 18px;
+ }
+
+ .lp-field {
+     display: flex;
+     flex-direction: column;
+     gap: 7px;
+ }
+
+ .lp-label {
+     font-size: 12px;
+     font-weight: 500;
+     color: #8B95B0;
+     letter-spacing: 0.04em;
+ }
+
+ .lp-input-wrap {
+     position: relative;
+ }
+
+ .lp-input {
+     width: 100%;
+     height: 46px;
+     padding: 0 42px 0 14px;
+     background: #131926;
+     border: 1.5px solid rgba(255, 255, 255, 0.08);
+     border-radius: 10px;
+     font-family: 'Outfit', sans-serif;
+     font-size: 14px;
+     color: #F0F4FF;
+     outline: none;
+     transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+     letter-spacing: 0.01em;
+ }
+
+ .lp-input::placeholder {
+     color: #4E566A;
+ }
+
+ .lp-input:hover {
+     border-color: rgba(255, 255, 255, 0.14);
+     background: #151929;
+ }
+
+ .lp-input:focus {
+     border-color: #3B82F6;
+     background: #131926;
+     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+ }
+
+ .lp-input.error {
+     border-color: #EF4444;
+     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+ }
+
+ .lp-input-icon {
+     position: absolute;
+     right: 13px;
+     top: 50%;
+     transform: translateY(-50%);
+     color: #4E566A;
+     display: flex;
+     align-items: center;
+     cursor: pointer;
+     transition: color 150ms ease;
+ }
+
+ .lp-input-icon:hover {
+     color: #8B95B0;
+ }
+
+ /* ── ERROR BANNER ── */
+ .lp-error {
+     display: flex;
+     align-items: flex-start;
+     gap: 8px;
+     padding: 10px 14px;
+     background: rgba(239, 68, 68, 0.08);
+     border: 1px solid rgba(239, 68, 68, 0.2);
+     border-radius: 8px;
+     font-size: 13px;
+     color: #FCA5A5;
+     line-height: 1.5;
+     animation: errIn 200ms ease;
+ }
+
+ @keyframes errIn {
+     from {
+         opacity: 0;
+         transform: translateY(-4px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ /* ── SUBMIT BUTTON ── */
+ .lp-btn {
+     height: 46px;
+     background: #3B82F6;
+     border: none;
+     border-radius: 10px;
+     font-family: 'Outfit', sans-serif;
+     font-size: 14px;
+     font-weight: 600;
+     color: #fff;
+     cursor: pointer;
+     transition: background 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 8px;
+     letter-spacing: 0.01em;
+     margin-top: 4px;
+ }
+
+ .lp-btn:hover:not(:disabled) {
+     background: #2563EB;
+     box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+ }
+
+ .lp-btn:active:not(:disabled) {
+     transform: scale(0.98);
+ }
+
+ .lp-btn:disabled {
+     opacity: 0.55;
+     cursor: not-allowed;
+ }
+
+ /* Spinner inside button */
+ .lp-spinner {
+     width: 16px;
+     height: 16px;
+     border: 2px solid rgba(255, 255, 255, 0.3);
+     border-top-color: #fff;
+     border-radius: 50%;
+     animation: spin 0.65s linear infinite;
+ }
+
+ @keyframes spin {
+     to {
+         transform: rotate(360deg);
+     }
+ }
+
+ /* ── FOOTER ── */
+ .lp-footer {
+     margin-top: 32px;
+     padding-top: 24px;
+     border-top: 1px solid rgba(255, 255, 255, 0.06);
+     font-size: 11.5px;
+     color: #4E566A;
+     text-align: center;
+     line-height: 1.6;
+ }
