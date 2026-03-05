@@ -83,7 +83,7 @@ const EmployeeCard = ({ employee }: { employee: Employee }) => {
                         </svg>
                     </span>
                     <span className="ec-row-label">Department</span>
-                    <span className="ec-row-value">{employee.department}</span>
+                    <span className="ec-row-value">{employee?.department?.name}</span>
                 </div>
 
                 <div className="ec-row">
