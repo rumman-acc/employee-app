@@ -33,7 +33,7 @@ export const employeeApi = createApi({
     }),
 
     updateEmployee: builder.mutation<Employee, Partial<Employee> & { id: string }>({
-      query: ({ id, ...patch }) => ({ url: `/employees/${id}`, method: 'PUT', body: patch }),
+      query: ({ id, ...patch }) => ({ url: `/employees/${id}`, method: 'PATCH', body: patch }),
       invalidatesTags: (result, error, { id }) => [{ type: 'Employee', id }],
     }),
 
