@@ -64,11 +64,12 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 16px;
+  padding-bottom: 0; /* bottom handled by .sidebar-bottom padding */
   position: fixed;
   top: 0; left: 0;
   height: 100vh;
   z-index: 30;
+  overflow: hidden; /* clip to sidebar bounds cleanly */
 }
 
 .sidebar-logo {
@@ -80,11 +81,13 @@ body {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em; /* reduced so HR fits at 64px width */
   color: var(--accent);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
   position: relative;
+  overflow: visible; /* text must never clip */
+  white-space: nowrap;
 }
 
 .sidebar-logo::after {
@@ -144,9 +147,10 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 12px 0 4px;
+  padding: 12px 0 16px; /* increased bottom padding — prevents avatar clipping */
   border-top: 1px solid var(--border-subtle);
   width: 100%;
+  flex-shrink: 0; /* never squish the bottom section */
 }
 
 .sidebar-icon-btn {
@@ -214,6 +218,7 @@ body {
   transition: width 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
   display: flex;
   flex-direction: column;
+  /* hover-bottom must never be squeezed out — children manage their own flex */
 }
 
 .sidebar-hover.expanded {
@@ -292,11 +297,11 @@ body {
 /* ── Hover sidebar bottom ── */
 .hover-bottom {
   border-top: 1px solid var(--border-subtle);
-  padding: 10px;
+  padding: 12px 10px 16px; /* extra bottom padding matches sidebar-bottom */
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
+  flex-shrink: 0; /* never compress — always fully visible */
 }
 
 .hover-profile-btn {
